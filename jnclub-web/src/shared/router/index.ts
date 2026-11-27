@@ -71,6 +71,12 @@ const router = createRouter({
       name: 'devtools',
       component: () => import('../../modules/devtools/views/DevtoolsLayout.vue'),
     },
+    // 剪贴板网页端（iframe 内嵌 /jnclub/clipboard-app/，套主壳保留左侧标签页）
+    {
+      path: '/clipboard',
+      name: 'clipboard',
+      component: () => import('../../modules/clipboard/views/ClipboardLayout.vue'),
+    },
   ],
 })
 
@@ -147,6 +153,7 @@ const TITLE_BY_NAME: Record<string, string> = {
   recycle: '回收站 - JNClub',
   music: '音乐 - JNClub',
   devtools: '开发者工具 - JNClub',
+  clipboard: '剪贴板 - JNClub',
   'note-create': '新建便签 - JNClub',
   'note-view': '便签 - JNClub',
   'sso-callback': '登录 - JNClub',

@@ -20,7 +20,10 @@ CLAUDE.md
 .lsp.json
 .codegraph/
 .scripts/
-scripts/
+# 仓库根 scripts/ 默认不入库（本地临时脚本放这里不会误提交），
+# 但同步剪贴板镜像的脚本必须入库：clipboard-frontend/ 由它生成，缺了它 --check 守卫就失效。
+scripts/*
+!scripts/sync-clipboard-frontend.mjs
 # 例外：jnclub-web 的构建期脚本必须入库 —— 服务器部署会跑 prebuild，
 # 脚本缺失会让 `node scripts/gen-theme-css.mjs` 直接 MODULE_NOT_FOUND 中断构建。
 !jnclub-web/scripts/

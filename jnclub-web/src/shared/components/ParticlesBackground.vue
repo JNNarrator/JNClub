@@ -21,7 +21,7 @@ const settings = useParticlesSettings()
 const perf = usePerfTier()
 
 /** 排除页面：音乐、便签新建/查看（编辑+预览）、SSO 回调 */
-const EXCLUDED_ROUTES = new Set(['music', 'note-create', 'note-view', 'sso-callback'])
+const EXCLUDED_ROUTES = new Set(['music', 'note-create', 'note-view', 'sso-callback', 'clipboard'])
 const shouldShow = computed(() => {
   if (settings.style.value === 'none') return false
   if (settings.coarsePointer.value || settings.reducedMotion.value) return false

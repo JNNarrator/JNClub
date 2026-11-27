@@ -68,10 +68,18 @@ export default defineConfig({
       workbox: {
         // 只预缓存构建产物中的应用壳静态资源（不缓存 /api、/sso 等动态请求）
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,ico}'],
+        // 剪贴板网页端是构建后拷进 dist/clipboard-app 的独立 React 应用：不属于应用壳，
+        // 既不进预缓存（白占 1.3M），也不能被 navigateFallback 兜底成 JNClub 的 index.html
+        globIgnores: ['clipboard-app/**'],
         navigateFallback: '/jnclub/index.html',
         // SSO 回跳(/jnclub/sso/login?ticket=...)与 API 必须走网络，
         // 否则被 SW fallback 拦截为 SPA 页面，ticket 换票请求到不了后端 → 登录提示"缺少登录凭证"
-        navigateFallbackDenylist: [/^\/jnclub\/sso\//, /^\/jnclub\/api\//],
+        navigateFallbackDenylist: [
+          /^\/jnclub\/sso\//,
+          /^\/jnclub\/api\//,
+          // 剪贴板网页端跑在 iframe 里：命中 fallback 会返回 JNClub 的 index.html → iframe 套娃/白屏
+          /^\/jnclub\/clipboard-app\//,
+        ],
         runtimeCaching: [
           // Google Fonts 缓存字体（跨域，CacheFirst 命中即用）
           {
@@ -134,6 +142,12 @@ export default defineConfig({
         target: 'http://localhost:19005',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/jnclub/, ''),
+      },
+      // 本地联调剪贴板网页端：由 clipboard-frontend 的 vite preview 提供（端口见 JNClub/docs/PLAN-2026-20）
+      '/jnclub/clipboard-app': {
+        target: 'http://localhost:4174',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/jnclub\/clipboard-app/, ''),
       },
     },
   },

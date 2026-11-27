@@ -47,6 +47,12 @@ export function useAppShortcuts(opts: AppShortcutOptions) {
     useKeyboardShortcut(musicDef.action, musicDef.chord, () => router.push('/music'))
   }
 
+  // 剪贴板：⌘6 → /clipboard
+  const clipboardDef = find('module.clipboard')
+  if (clipboardDef) {
+    useKeyboardShortcut(clipboardDef.action, clipboardDef.chord, () => router.push('/clipboard'))
+  }
+
   // 新建便签：⌘⇧N → 切到便签模块
   const newNoteDef = find('note.new')
   if (newNoteDef) {

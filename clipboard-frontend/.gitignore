@@ -1,0 +1,4 @@
+# 镜像目录：依赖与产物都不入库（源码由 ../scripts/sync-clipboard-frontend.mjs 生成）
+node_modules/
+dist/
+SYNCED_FROM

@@ -26,6 +26,7 @@ export const GLOBAL_SHORTCUTS: ShortcutDef[] = [
   { action: 'module.files', label: '切换到云盘', display: '⌘3 / Ctrl+3', chord: { mods: ['mod'], key: '3' } },
   { action: 'module.vault', label: '切换到密码库', display: '⌘4 / Ctrl+4', chord: { mods: ['mod'], key: '4' } },
   { action: 'module.music', label: '打开音乐', display: '⌘5 / Ctrl+5', chord: { mods: ['mod'], key: '5' } },
+  { action: 'module.clipboard', label: '打开剪贴板', display: '⌘6 / Ctrl+6', chord: { mods: ['mod'], key: '6' } },
   { action: 'note.new', label: '新建便签（切到便签）', display: '⌘⇧N / Ctrl+Shift+N', chord: { mods: ['mod', 'shift'], key: 'n' } },
   { action: 'theme.toggle', label: '切换主题', display: '⌘⇧T / Ctrl+Shift+T', chord: { mods: ['mod', 'shift'], key: 't' }, skipWhenEditing: true },
   { action: 'vault.lock', label: '锁定密码库', display: '⌘⇧L / Ctrl+Shift+L', chord: { mods: ['mod', 'shift'], key: 'l' }, skipWhenEditing: true },

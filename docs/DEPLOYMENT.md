@@ -11,6 +11,7 @@
 | JN_SSO | 单点登录服务端 | localhost:8080 | SSO 服务地址 |
 | JNClub 后端 | 业务 API | 19005 | 19005 |
 | JNClub 前端 | Vue3 SPA（Vite/构建产物） | 5173 | 静态托管/nginx |
+| 剪贴板网页端 | React19 PWA（Vite/构建产物，挂在 `/jnclub/clipboard-app/`） | 4174（vite preview） | 随 JNClub 前端一起静态托管（无独立部署） |
 
 ---
 
