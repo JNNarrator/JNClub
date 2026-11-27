@@ -9,6 +9,7 @@ import { NButton, NIcon, NSteps, NStep, NAlert } from 'naive-ui'
 import {
   Download, MousePointerClick, ListChecks, MousePointer, ShieldCheck,
   ChevronRight, FileText, AppWindow, Boxes, TerminalSquare, ClipboardList, Keyboard, Database,
+  History, Search, Tags, Image, RefreshCw, MonitorSmartphone,
 } from 'lucide-vue-next'
 import BrandLogo from '../components/BrandLogo.vue'
 
@@ -50,6 +51,32 @@ const jnxAsset = {
   win: 'https://github.com/JNNarrator/jnx/releases/download/master/jnx_0.1.0_x64-setup.exe',
   msi: 'https://github.com/JNNarrator/jnx/releases/download/master/jnx_0.1.0_x64_en-US.msi',
 }
+
+/* ---------- jn-clipboard 剪贴板 ---------- */
+/**
+ * 桌面端安装包走的是站内镜像（/clipboard-update/），不是 GitHub Release：
+ * 本地网络访问 GitHub 常被墙，桌面端 updater 也先查这个目录（见 fork 的
+ * scripts/sync-update-mirror.sh，由本地 rsync 上传）。版本号与 latest.json 一致。
+ */
+const CLIP_VERSION = '1.0.10'
+const clipAsset = {
+  mac: `/clipboard-update/jn-clipboard_${CLIP_VERSION}_aarch64.dmg`,
+  macIntel: `/clipboard-update/jn-clipboard_${CLIP_VERSION}_x64.dmg`,
+  win: `/clipboard-update/jn-clipboard_${CLIP_VERSION}_x64-setup.exe`,
+  msi: `/clipboard-update/jn-clipboard_${CLIP_VERSION}_x64_en-US.msi`,
+  portable: '/clipboard-update/jn-clipboard-portable.zip',
+}
+/** 网页版就是工作台里那个标签页，同源、同一份历史，无需安装 */
+const clipWebUrl = `${import.meta.env.BASE_URL}clipboard`
+
+const clipFeatures = [
+  { icon: History, title: '自动记录剪贴板', desc: '后台监听系统剪贴板，文字 / 图片 / 文件路径全部留存' },
+  { icon: Search, title: '全文搜索与筛选', desc: '按内容搜索，按类型、标签、时间过滤，结果高亮' },
+  { icon: Tags, title: '多色标签', desc: '给常用片段打彩色标签，置顶常用项，支持拖拽排序' },
+  { icon: Image, title: '富文本与图片预览', desc: '保留 HTML 富文本快照，图片直接缩略图预览' },
+  { icon: RefreshCw, title: '跨端同步', desc: '登录 JNClub 账号后，桌面端与网页版共用一份历史' },
+  { icon: Keyboard, title: '快捷键唤起', desc: '全局快捷键呼出，⌘/Ctrl+1~0 直接粘贴前 10 条' },
+]
 
 const jnxFeatures = [
   { icon: Boxes, title: 'JSON 工具', desc: '格式化/压缩/校验 + 树形浏览、搜索、路径导航' },
@@ -163,6 +190,58 @@ const jnxFeatures = [
             <template #icon><NIcon :component="ShieldCheck" /></template>
             Windows 首次运行如遇 SmartScreen 提示，选择「更多信息 → 仍要运行」；下载前可
             <a :href="jnxReleaseUrl" target="_blank" rel="noopener" class="inline-link">查看 GitHub Release</a> 校验版本与变更。
+          </NAlert>
+        </div>
+      </section>
+
+      <!-- ============ jn-clipboard 剪贴板 ============ -->
+      <section class="dl-section">
+        <div class="section-head">
+          <div class="section-icon"><NIcon :component="ClipboardList" size="20" /></div>
+          <div>
+            <h2 class="section-title">jn-clipboard 剪贴板</h2>
+            <p class="section-sub">桌面端 v{{ CLIP_VERSION }} · 网页版随工作台直接可用</p>
+          </div>
+        </div>
+
+        <div class="features">
+          <div v-for="f in clipFeatures" :key="f.title" class="feature-card">
+            <div class="feature-icon"><NIcon :component="f.icon" size="22" /></div>
+            <div>
+              <div class="feature-title">{{ f.title }}</div>
+              <div class="feature-desc">{{ f.desc }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="download-box">
+          <div class="jnx-btns">
+            <NButton tag="a" :href="clipAsset.mac" size="large" class="download-btn jnclub-bouncy">
+              <template #icon><NIcon :component="Download" /></template>
+              macOS · Apple 芯片
+            </NButton>
+            <NButton tag="a" :href="clipAsset.macIntel" size="large" class="download-btn jnclub-bouncy">
+              <template #icon><NIcon :component="Download" /></template>
+              macOS · Intel
+            </NButton>
+            <NButton tag="a" :href="clipAsset.win" size="large" class="download-btn jnclub-bouncy">
+              <template #icon><NIcon :component="Download" /></template>
+              Windows
+            </NButton>
+            <NButton tag="a" :href="clipWebUrl" size="large" class="download-btn jnclub-bouncy">
+              <template #icon><NIcon :component="MonitorSmartphone" /></template>
+              网页版 · 免安装
+            </NButton>
+          </div>
+          <p class="jn-hint">
+            桌面端免费 · 历史存本地 SQLite ·
+            <a :href="clipAsset.portable" class="inline-link">Windows 便携版 zip</a> ·
+            <a :href="clipAsset.msi" class="inline-link">MSI 安装包</a>
+          </p>
+          <NAlert type="info" :bordered="false" class="install-alert">
+            <template #icon><NIcon :component="ShieldCheck" /></template>
+            网页版就在左侧「剪贴板」标签页，登录 JNClub 后与桌面端看到同一份历史；桌面端首次运行如遇
+            SmartScreen 提示，选择「更多信息 → 仍要运行」。
           </NAlert>
         </div>
       </section>
