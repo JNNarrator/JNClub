@@ -37,6 +37,7 @@ const BRIDGE_TOKENS: ReadonlyArray<readonly [string, string]> = [
   ['accentHover', '--brand-hover'],
   ['bgWindow', '--bg-page'],
   ['surface', '--surface-1'],
+  ['hoverBg', '--hover-bg'],
   ['textPrimary', '--text-1'],
   ['textSecondary', '--text-2'],
   ['textMuted', '--text-3'],
